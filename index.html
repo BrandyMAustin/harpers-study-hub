@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Harper's Study Hub</title>
+<title>Your Study Hub</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=UnifrakturMaguntia&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -191,7 +191,7 @@
 </svg>
 
 <div class="header">
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#moon" x="26" y="0" width="36" height="36"/><use href="#cat" x="0" y="2" width="46" height="62"/></svg><h1>Harper's Study Hub<small>Carroll High · 9th grade · 2026–27</small></h1></div>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#moon" x="26" y="0" width="36" height="36"/><use href="#cat" x="0" y="2" width="46" height="62"/></svg><h1>Your Study Hub<small>9th grade · 2026–27</small></h1></div>
   <div class="nav">
     <button class="active" data-view="dashboard" onclick="showView('dashboard')">🐈‍⬛ Home</button>
     <button data-view="calendar" onclick="showView('calendar')">🌙 Calendar</button>
@@ -251,7 +251,7 @@
       <div class="help"><h4>Reward each session</h4><p>A snack, a song, or a few minutes of something you like after every focus block.</p></div>
     </div>
   </div>
-  <div class="footer-cats"><svg viewBox="0 0 160 40" aria-hidden="true"><line x1="0" y1="39" x2="160" y2="39" stroke="#3a2c45"/><use href="#cat" x="40" y="4" width="26" height="35"/><use href="#cat" x="68" y="0" width="29" height="39"/><use href="#cat" x="99" y="6" width="25" height="33"/></svg>Harper's Study Hub · 2026–27</div>
+  <div class="footer-cats"><svg viewBox="0 0 160 40" aria-hidden="true"><line x1="0" y1="39" x2="160" y2="39" stroke="#3a2c45"/><use href="#cat" x="40" y="4" width="26" height="35"/><use href="#cat" x="68" y="0" width="29" height="39"/><use href="#cat" x="99" y="6" width="25" height="33"/></svg>Your Study Hub · 2026–27</div>
 </div>
 
 <script>
@@ -315,7 +315,7 @@ const assignments = [
   { id:10, title:'Midterm exam', classId:'apbio', due:'2026-12-18', time:'8:45–10:15', status:'open', exam:true },
   { id:11, title:'Midterm exam', classId:'art', due:'2026-12-18', time:'10:30–12:00', status:'open', exam:true }
 ];
-const EXAM_NOTE = 'Exam times come from Ronnie Taylor\'s Term 2 calendar (posted Oct 8 in ParentSquare); dates can change, so confirm with each teacher. Medical Terminology meets at Carroll Senior High, so its time may differ.';
+const EXAM_NOTE = 'Exam times come from Ronnie Taylor\'s Term 2 calendar (posted Oct 8 in ParentSquare); dates can change, so confirm with each teacher. Medical Terminology meets at the senior high campus, so its time may differ.';
 
 const schoolEvents = [
   { date:'2026-12-17', title:'Early release' },
@@ -348,7 +348,7 @@ const gradeData = {
     summary:'Strong grade. One missing assignment to clean up.',
     actions:[
       { p:'urgent', t:'"Notes – Nervous Sys Disease" is missing (due Wednesday, Dec 2). Turn it in or ask Tehreem Shad how to make it up.' },
-      { p:'important', t:'Midterm exam: Wednesday, Dec 16 (confirm the time, since this class is at Carroll Senior High).' }
+      { p:'important', t:'Midterm exam: Wednesday, Dec 16 (confirm the time, since this class is at the senior high campus).' }
     ]},
   apbio: { grade:67, t2:64, trend:'PR1 91 → PR2 75 → T1 70 → PR3 69 → PR4 56 → T2 64', dir:'down',
     summary:'Below 70 for the semester. Grades have slipped since the start of the year.',
@@ -365,7 +365,7 @@ const gradeData = {
 const quotes = [
   "Cats nap a lot and still run the house. Take your breaks.",
   "Small steps every night add up.",
-  "One assignment at a time, Harper.",
+  "One assignment at a time.",
   "Every artist was first a beginner.",
   "Mistakes are just sketches.",
   "Progress, not perfection.",
@@ -413,7 +413,7 @@ function rowHTML(a, rerenderName){
 
 function renderDashboard(){
   const h = new Date().getHours();
-  document.getElementById('greeting').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Harper';
+  document.getElementById('greeting').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
   const open = assignments.filter(a => !isDone(a) && a.status !== 'missing' && daysUntil(a.due) >= 0);
   const week = open.filter(a => daysUntil(a.due) <= 7).length;
   const missing = assignments.filter(a => a.status === 'missing' && !isDone(a));
