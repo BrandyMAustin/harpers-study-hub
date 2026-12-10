@@ -6,45 +6,53 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Harper's Study Hub</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=UnifrakturMaguntia&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --plum: #4c1d63; --plum-2: #6d28d9; --rose: #db2777; --rose-light: #f9a8d4;
-    --ink: #1f1530; --muted: #6b6280; --bg: #f7f3fb; --card: #ffffff; --line: #ece6f3;
-    --red: #dc2626; --red-bg: #fee2e2; --amber: #b45309; --amber-bg: #fef3c7; --green: #16a34a; --green-bg: #dcfce7; --blue: #2563eb; --blue-bg: #dbeafe;
-    --radius: 16px; --shadow: 0 4px 22px rgba(76,29,99,0.10);
+    --plum: #c45a8c; --plum-2: #b18cff; --rose: #e0527f; --moss: #a3c94a;
+    --ink: #ece6f0; --muted: #a99bb5; --bg: #0e0b12; --card: #19141f; --card-2: #211a29; --line: #2e2537;
+    --red: #ff6b81; --red-bg: rgba(255,107,129,.14); --amber: #f0b45a; --amber-bg: rgba(240,180,90,.14);
+    --green: #8fd16a; --green-bg: rgba(143,209,106,.14); --blue: #8fb3ff; --blue-bg: rgba(143,179,255,.14);
+    --radius: 14px; --shadow: 0 6px 26px rgba(0,0,0,.45);
   }
-  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
-  h1, h2, .serif { font-family: 'Fraunces', Georgia, serif; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh;
+    background-image: radial-gradient(circle at 15% 10%, rgba(196,90,140,.10), transparent 40%), radial-gradient(circle at 85% 30%, rgba(163,201,74,.07), transparent 35%), radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px; background-attachment: fixed; }
+  h1, h2, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
   a { color: inherit; }
+  ::selection { background: var(--plum); color: #fff; }
 
-  .header { background: linear-gradient(120deg, #2a1038 0%, var(--plum) 45%, #8e1f5c 100%); padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 18px rgba(42,16,56,0.35); }
-  .header h1 { color: #fff; font-size: 26px; letter-spacing: -0.3px; }
-  .header h1 small { display: block; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; color: #e9d5ff; letter-spacing: 0.3px; margin-top: 2px; }
+  .header { background: linear-gradient(180deg, #08060a 0%, #140e19 100%); border-bottom: 1px solid #3a2c45; padding: 16px 28px 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 6px 24px rgba(0,0,0,.6); }
+  .brand { display: flex; align-items: flex-end; gap: 12px; }
+  .brand svg { width: 62px; height: 62px; flex-shrink: 0; }
+  .header h1 { font-family: 'UnifrakturMaguntia', 'Cormorant Garamond', serif; color: #f3e9f7; font-size: 34px; font-weight: 400; letter-spacing: .5px; line-height: 1; text-shadow: 0 0 18px rgba(196,90,140,.45); }
+  .header h1 small { display: block; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; text-shadow: none; }
   .nav { display: flex; gap: 8px; flex-wrap: wrap; }
-  .nav button { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.28); color: #fff; padding: 8px 16px; border-radius: 999px; font: 700 14px 'Nunito', sans-serif; cursor: pointer; transition: all .2s; }
-  .nav button:hover, .nav button.active { background: #fff; color: var(--plum); }
+  .nav button { background: transparent; border: 1px solid #3f3149; color: var(--ink); padding: 8px 16px; border-radius: 999px; font: 700 14px 'Nunito', sans-serif; cursor: pointer; transition: all .2s; }
+  .nav button:hover, .nav button.active { background: var(--plum); border-color: var(--plum); color: #fff; }
 
   .main { max-width: 1150px; margin: 0 auto; padding: 24px; }
   .view { display: none; animation: fadeIn .25s ease; }
   .view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none; } }
 
-  .greeting { padding: 18px 0 8px; }
-  .greeting h2 { font-size: 30px; color: var(--plum); }
-  .greeting p { color: var(--muted); margin-top: 6px; font-size: 15px; }
-  .stamp { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .greeting { padding: 18px 0 8px; position: relative; }
+  .greeting h2 { font-size: 40px; font-weight: 700; color: #f6edf9; font-style: italic; }
+  .greeting h2::after { content: ''; display: block; width: 180px; height: 8px; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='8'%3E%3Cpath d='M2 5 C 30 1, 60 8, 90 4 S 150 2, 178 5' stroke='%23c45a8c' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+  .greeting p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+  .stamp { font-size: 12px; color: #7d7089; margin-top: 4px; }
 
   .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
-  .stat { background: var(--card); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); border-left: 4px solid var(--plum-2); }
-  .stat .n { font-size: 26px; font-weight: 800; color: var(--plum); }
-  .stat .l { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); border-left: 3px solid var(--plum-2); }
+  .stat .n { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; color: #f6edf9; line-height: 1; }
+  .stat .l { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 4px; }
   .stat.alert { border-left-color: var(--red); } .stat.alert .n { color: var(--red); }
 
-  .panel { background: var(--card); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow); }
-  .panel h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
-  .panel.fix { border: 2px solid #fecaca; background: linear-gradient(135deg, #fff, #fff5f5); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow); position: relative; }
+  .panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; color: #f6edf9; }
+  .panel.fix { border-color: rgba(255,107,129,.45); background: linear-gradient(135deg, #1e131b, #19141f); }
   .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  .peek { position: absolute; top: -27px; right: 26px; width: 58px; height: 30px; }
 
   .row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; }
   .row + .row { border-top: 1px solid var(--line); }
@@ -53,103 +61,141 @@
   .row .meta { font-size: 13px; color: var(--muted); }
   .row .grow { flex: 1; min-width: 0; }
   .row.done .what { text-decoration: line-through; opacity: .5; }
-  .check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #d4cde0; background: #fff; cursor: pointer; flex-shrink: 0; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-  .check.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .check { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #4a3b55; background: transparent; cursor: pointer; flex-shrink: 0; font-size: 14px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .check.on { background: var(--moss); border-color: var(--moss); color: #10140a; }
 
-  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
-  .b-missing { background: var(--red-bg); color: var(--red); }
-  .b-today { background: var(--red-bg); color: var(--red); }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+  .b-missing, .b-today { background: var(--red-bg); color: var(--red); }
   .b-week { background: var(--amber-bg); color: var(--amber); }
   .b-later { background: var(--blue-bg); color: var(--blue); }
-  .b-exam { background: #ede9fe; color: var(--plum-2); }
+  .b-exam { background: rgba(177,140,255,.16); color: var(--plum-2); }
 
   .exam-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .exam-day { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .exam-day { border: 1px solid var(--line); background: var(--card-2); border-radius: 12px; padding: 12px 14px; }
   .exam-day h4 { font-size: 14px; font-weight: 800; color: var(--plum); margin-bottom: 6px; }
   .exam-day h4 span { font-weight: 600; color: var(--muted); font-size: 12px; }
   .exam-day div { font-size: 13.5px; padding: 3px 0; }
   .exam-day div b { font-weight: 800; }
 
-  .quote { background: linear-gradient(120deg, var(--plum), var(--rose)); color: #fff; padding: 16px 24px; border-radius: var(--radius); text-align: center; font-weight: 600; font-style: italic; margin: 6px 0 18px; }
+  .quote { position: relative; background: #140f18; border: 1px solid #3a2c45; color: #f3e9f7; padding: 18px 70px; border-radius: var(--radius); text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; font-style: italic; margin: 6px 0 18px; }
+  .quote svg { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 52px; opacity: .95; }
+  .quote .ql { left: 18px; } .quote .qr { right: 18px; }
 
-  .day-label { font-family: 'Fraunces', Georgia, serif; font-size: 20px; color: var(--plum); margin: 22px 0 10px; }
-  .day-label small { font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 8px; }
+  .day-label { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 26px; color: #f6edf9; margin: 24px 0 10px; }
+  .day-label small { font-family: 'Nunito', sans-serif; font-style: normal; font-size: 12px; color: var(--muted); font-weight: 700; margin-left: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform .2s, box-shadow .2s; border-top: 5px solid var(--c, var(--plum-2)); position: relative; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(76,29,99,0.18); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform .2s, border-color .2s; border-top: 3px solid var(--c, var(--plum-2)); position: relative; }
+  .card:hover { transform: translateY(-4px) rotate(-.3deg); border-color: var(--c); }
   .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .card .icon { font-size: 30px; }
-  .card h3 { font-size: 18px; font-weight: 800; color: var(--c); margin: 6px 0 2px; }
+  .card .icon { font-size: 28px; }
+  .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--c); margin: 4px 0 2px; }
   .card .sub { font-size: 13px; color: var(--muted); }
-  .card .next { background: #faf8fc; border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
-  .card .next .lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: var(--c); display: block; margin-bottom: 3px; }
-  .pill { font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 12px; color: #fff; white-space: nowrap; }
-  .g-a { background: var(--green); } .g-b { background: var(--blue); } .g-c { background: #ea580c; } .g-d { background: var(--red); } .g-x { background: #9ca3af; }
-  .flag { position: absolute; top: -10px; right: 14px; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .5px; }
+  .card .next { background: var(--card-2); border: 1px dashed #3a2c45; border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
+  .card .next .lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--c); display: block; margin-bottom: 3px; }
+  .pill { font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 12px; white-space: nowrap; border: 1px solid currentColor; background: transparent; }
+  .g-a { color: var(--green); } .g-b { color: var(--blue); } .g-c { color: var(--amber); } .g-d { color: var(--red); } .g-x { color: var(--muted); }
+  .circle.g-a { background: var(--green-bg); } .circle.g-b { background: var(--blue-bg); } .circle.g-c { background: var(--amber-bg); } .circle.g-d { background: var(--red-bg); } .circle.g-x { background: #241d2b; }
+  .flag { position: absolute; top: -11px; right: 14px; background: var(--moss); color: #10140a; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .6px; }
 
-  .back { background: #fff; border: 1.5px solid var(--line); padding: 9px 18px; border-radius: 999px; font: 700 14px 'Nunito', sans-serif; cursor: pointer; margin-bottom: 18px; }
-  .back:hover { background: var(--plum); color: #fff; }
+  .back { background: transparent; color: var(--ink); border: 1px solid #3f3149; padding: 9px 18px; border-radius: 999px; font: 700 14px 'Nunito', sans-serif; cursor: pointer; margin-bottom: 18px; }
+  .back:hover { background: var(--plum); border-color: var(--plum); }
   .detail-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-  .detail-head .icon { font-size: 42px; }
-  .detail-head h2 { font-size: 28px; }
+  .detail-head .icon { font-size: 40px; }
+  .detail-head h2 { font-size: 38px; font-weight: 700; }
   .detail-head .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
-  .linkbtn { display: inline-flex; gap: 8px; align-items: center; background: linear-gradient(120deg, var(--plum), var(--rose)); color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px; margin: 0 8px 18px 0; }
+  .linkbtn { display: inline-flex; gap: 8px; align-items: center; background: var(--plum); color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px; margin: 0 8px 18px 0; }
   .grade-head { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-  .circle { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .grade-head h3 { margin: 0 !important; }
+  .circle { width: 78px; height: 78px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; border: 2px solid currentColor; flex-shrink: 0; }
   .trend { font-size: 13px; margin-top: 6px; padding: 4px 10px; border-radius: 8px; display: inline-block; }
   .t-up { background: var(--green-bg); color: var(--green); } .t-down { background: var(--red-bg); color: var(--red); } .t-flat { background: var(--blue-bg); color: var(--blue); }
-  .plan { border-radius: 12px; padding: 16px; margin-top: 14px; background: var(--amber-bg); border: 1.5px solid #f5c26b; }
-  .plan.critical { background: #fff1f1; border-color: #f3a5a5; }
+  .plan { border-radius: 12px; padding: 16px; margin-top: 14px; background: var(--amber-bg); border: 1px solid rgba(240,180,90,.4); }
+  .plan.critical { background: var(--red-bg); border-color: rgba(255,107,129,.45); }
   .plan h4 { font-weight: 800; margin-bottom: 10px; }
-  .plan .item { background: rgba(255,255,255,.8); border-radius: 8px; padding: 9px 12px; margin-bottom: 7px; font-size: 14px; line-height: 1.55; }
+  .plan .item { background: rgba(14,11,18,.55); border-radius: 8px; padding: 9px 12px; margin-bottom: 7px; font-size: 14px; line-height: 1.55; }
   .pri { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; margin-right: 6px; }
   .pri-urgent { background: var(--red-bg); color: var(--red); } .pri-important { background: var(--amber-bg); color: var(--amber); } .pri-tip { background: var(--blue-bg); color: var(--blue); }
-  .help { background: #faf7fd; border: 1.5px solid #ead9f7; border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
-  .help h4 { font-weight: 800; color: var(--plum); margin-bottom: 6px; }
-  .help p, .help ol, .help ul { font-size: 14px; line-height: 1.65; color: #3b2a4d; }
+  .help { background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--plum); border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; }
+  .help h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #f6edf9; margin-bottom: 6px; }
+  .help p, .help ol, .help ul { font-size: 14px; line-height: 1.7; color: #d8cfe0; }
   .help ol, .help ul { padding-left: 20px; }
-  textarea { width: 100%; min-height: 140px; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; font: 15px 'Nunito', sans-serif; resize: vertical; }
-  textarea:focus { outline: none; border-color: var(--plum-2); }
+  textarea { width: 100%; min-height: 150px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 15px 'Nunito', sans-serif; resize: vertical; color: var(--ink);
+    background: #120e16 repeating-linear-gradient(180deg, transparent 0 27px, rgba(196,90,140,.18) 27px 28px); line-height: 28px; }
+  textarea:focus { outline: none; border-color: var(--plum); }
   .saved { font-size: 12px; color: var(--green); font-weight: 700; margin-top: 6px; opacity: 0; transition: opacity .3s; }
   .saved.on { opacity: 1; }
 
   .cal-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-bottom: 14px; }
-  .cal-nav h3 { font-family: 'Fraunces', Georgia, serif; font-size: 22px; min-width: 210px; text-align: center; color: var(--plum); }
-  .cal-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; }
+  .cal-nav h3 { font-size: 28px !important; min-width: 220px; justify-content: center; margin: 0 !important; font-style: italic; }
+  .cal-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #3f3149; background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; }
   .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .cal .h { text-align: center; font-weight: 800; font-size: 12px; color: var(--muted); padding: 6px; }
-  .cal .d { min-height: 92px; border-radius: 10px; padding: 6px; background: #fff; border: 1px solid var(--line); }
+  .cal .h { text-align: center; font-weight: 800; font-size: 12px; color: var(--muted); padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+  .cal .d { min-height: 92px; border-radius: 10px; padding: 6px; background: var(--card-2); border: 1px solid var(--line); }
   .cal .d.other { opacity: .3; }
-  .cal .d.today { border: 2px solid var(--plum-2); background: #faf5ff; }
+  .cal .d.today { border: 1.5px solid var(--moss); box-shadow: 0 0 0 3px rgba(163,201,74,.12); }
   .cal .num { font-weight: 800; font-size: 13px; margin-bottom: 3px; }
-  .cal .ev { font-size: 10.5px; padding: 2px 5px; border-radius: 4px; margin-bottom: 2px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
-  .cal .ev.school { background: #e5e7eb; color: #374151; }
+  .cal .ev { font-size: 10.5px; padding: 2px 5px; border-radius: 4px; margin-bottom: 2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #120e16; }
+  .cal .ev.school { background: #3a2f44; color: #e2d8ea; }
 
   .timer { text-align: center; padding: 10px; }
-  .timer .disp { font-size: 64px; font-weight: 800; color: var(--plum); margin: 14px 0; font-variant-numeric: tabular-nums; }
+  .timer h3 { justify-content: center; }
+  .timer .disp { font-family: 'Cormorant Garamond', serif; font-size: 84px; font-weight: 700; color: #f6edf9; margin: 6px 0; font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(196,90,140,.4); }
   .modes, .tbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .modes button { padding: 6px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: 700 13px 'Nunito', sans-serif; cursor: pointer; color: var(--muted); }
+  .modes button { padding: 6px 15px; border-radius: 999px; border: 1px solid #3f3149; background: transparent; font: 700 13px 'Nunito', sans-serif; cursor: pointer; color: var(--muted); }
   .modes button.active { background: var(--plum); color: #fff; border-color: var(--plum); }
   .tbtns button { padding: 10px 24px; border-radius: 999px; border: none; font: 700 14px 'Nunito', sans-serif; cursor: pointer; }
-  .tbtns .go { background: linear-gradient(120deg, var(--plum), var(--rose)); color: #fff; }
-  .tbtns .rs { background: #f1edf6; }
+  .tbtns .go { background: var(--plum); color: #fff; }
+  .tbtns .rs { background: #2a2131; color: var(--ink); }
+  .timer-cat { width: 120px; height: 90px; margin: 6px auto 0; display: block; }
+  .footer-cats { text-align: center; margin: 30px 0 10px; color: #5d506a; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .footer-cats svg { width: 160px; height: 40px; display: block; margin: 0 auto 6px; }
 
   @media (max-width: 760px) {
     .header { flex-direction: column; align-items: flex-start; padding: 14px 16px; }
+    .header h1 { font-size: 28px; } .header h1 small { letter-spacing: 1px; }
     .main { padding: 14px; } .grid { grid-template-columns: 1fr; }
     .cal .d { min-height: 58px; padding: 3px; } .cal .ev { font-size: 9px; }
-    .greeting h2 { font-size: 24px; }
+    .greeting h2 { font-size: 32px; }
+    .quote { padding: 16px 52px; font-size: 18px; } .quote svg { width: 30px; height: 30px; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cat" viewBox="0 0 48 64">
+      <path d="M33 56 C46 58 48 44 40 40" fill="none" stroke="#c45a8c" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M10 62 C10 44 14 37 22 37 C30 37 34 44 34 62 Z" fill="#050307" stroke="#c45a8c" stroke-width="1.5"/>
+      <path d="M13 31 L14 18 L20 25 L26 25 L32 18 L33 31 C33 38 29 41 23 41 C17 41 13 38 13 31 Z" fill="#050307" stroke="#c45a8c" stroke-width="1.5" stroke-linejoin="round"/>
+      <ellipse cx="19" cy="31" rx="2" ry="2.4" fill="#a3c94a"/><ellipse cx="27" cy="31" rx="2" ry="2.4" fill="#a3c94a"/>
+      <rect x="18.6" y="29.4" width=".8" height="3.2" fill="#050307"/><rect x="26.6" y="29.4" width=".8" height="3.2" fill="#050307"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 40 40">
+      <path d="M26 5 A16 16 0 1 0 35 30 A13 13 0 1 1 26 5 Z" fill="#f3e9f7" opacity=".9"/>
+      <circle cx="8" cy="9" r="1" fill="#f3e9f7"/><circle cx="34" cy="8" r=".8" fill="#f3e9f7"/><circle cx="4" cy="26" r=".7" fill="#f3e9f7"/>
+    </symbol>
+    <symbol id="peek" viewBox="0 0 58 30">
+      <path d="M12 30 V15 L15 4 L22 11 H36 L43 4 L46 15 V30 Z" fill="#050307" stroke="#c45a8c" stroke-width="1.5" stroke-linejoin="round"/>
+      <ellipse cx="23" cy="19" rx="2.6" ry="3" fill="#a3c94a"/><ellipse cx="35" cy="19" rx="2.6" ry="3" fill="#a3c94a"/>
+      <rect x="22.5" y="17" width="1" height="4" fill="#050307"/><rect x="34.5" y="17" width="1" height="4" fill="#050307"/>
+      <ellipse cx="9" cy="28.5" rx="6" ry="3.2" fill="#050307" stroke="#c45a8c" stroke-width="1.5"/><ellipse cx="49" cy="28.5" rx="6" ry="3.2" fill="#050307" stroke="#c45a8c" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="sleepcat" viewBox="0 0 120 90">
+      <path d="M100 70 C118 66 116 46 100 50" fill="none" stroke="#c45a8c" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="66" cy="68" rx="40" ry="18" fill="#050307" stroke="#c45a8c" stroke-width="1.5"/>
+      <path d="M22 70 C18 56 24 46 36 46 L38 36 L44 45 L52 45 L57 37 L58 50 C62 60 56 74 40 76 C30 77 24 75 22 70 Z" fill="#050307" stroke="#c45a8c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M35 60 q4 3 8 0 M48 59 q4 3 8 0" stroke="#a3c94a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <text x="64" y="30" fill="#b18cff" font-family="Georgia,serif" font-size="14" font-style="italic">z</text><text x="76" y="20" fill="#b18cff" font-family="Georgia,serif" font-size="18" font-style="italic">z</text>
+    </symbol>
+  </defs>
+</svg>
 
 <div class="header">
-  <h1>Harper's Study Hub<small>Carroll High School · 9th grade · 2026–27</small></h1>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#moon" x="26" y="0" width="36" height="36"/><use href="#cat" x="0" y="2" width="46" height="62"/></svg><h1>Harper's Study Hub<small>Carroll High · 9th grade · 2026–27</small></h1></div>
   <div class="nav">
-    <button class="active" data-view="dashboard" onclick="showView('dashboard')">🏠 Home</button>
-    <button data-view="calendar" onclick="showView('calendar')">📅 Calendar</button>
-    <button data-view="timer" onclick="showView('timer')">⏱️ Focus Timer</button>
+    <button class="active" data-view="dashboard" onclick="showView('dashboard')">🐈‍⬛ Home</button>
+    <button data-view="calendar" onclick="showView('calendar')">🌙 Calendar</button>
+    <button data-view="timer" onclick="showView('timer')">⏳ Focus Timer</button>
   </div>
 </div>
 
@@ -163,7 +209,7 @@
     <div class="strip" id="strip"></div>
     <div id="fix-panel"></div>
     <div id="exam-panel"></div>
-    <div class="quote" id="quote"></div>
+    <div class="quote"><svg class="ql" viewBox="0 0 40 40" aria-hidden="true"><use href="#moon" width="40" height="40"/></svg><span id="quote"></span><svg class="qr" viewBox="0 0 48 64" aria-hidden="true"><use href="#cat" width="48" height="64"/></svg></div>
     <div id="class-groups"></div>
   </div>
 
@@ -179,15 +225,15 @@
       <p class="note" id="cal-note"></p>
     </div>
     <div class="panel">
-      <h3>📋 Everything coming up</h3>
+      <h3>✦ Everything coming up</h3>
       <div id="all-list"></div>
     </div>
   </div>
 
   <div id="view-timer" class="view">
     <div class="panel timer">
-      <h3 style="justify-content:center">🍅 Focus Timer</h3>
-      <p style="color:var(--muted)">Work 25 minutes, then take a break.</p>
+      <svg class="timer-cat" viewBox="0 0 120 90" aria-hidden="true"><use href="#sleepcat" width="120" height="90"/></svg><h3>Focus timer</h3>
+      <p style="color:var(--muted)">Work 25 minutes, then take a break. The cat is very good at breaks.</p>
       <div class="modes" style="margin-top:14px">
         <button class="active" onclick="setMode(25,'Focus time',this)">25 min focus</button>
         <button onclick="setMode(5,'Short break',this)">5 min break</button>
@@ -198,13 +244,14 @@
       <div class="tbtns"><button class="go" id="tgo" onclick="toggleTimer()">▶ Start</button><button class="rs" onclick="resetTimer()">↺ Reset</button></div>
     </div>
     <div class="panel">
-      <h3>💡 Focus tips</h3>
+      <h3>✦ Focus tips</h3>
       <div class="help"><h4>Study with someone nearby</h4><p>Having a person in the room (or on a video call) makes it easier to stay on task.</p></div>
       <div class="help"><h4>Make the task tiny</h4><p>Instead of "study for the Geometry midterm," try "redo 3 problems from the Unit 6 review." Then the next 3.</p></div>
       <div class="help"><h4>Move on your breaks</h4><p>Walk around, stretch, or dance to one song during the 5-minute break.</p></div>
       <div class="help"><h4>Reward each session</h4><p>A snack, a song, or a few minutes of something you like after every focus block.</p></div>
     </div>
   </div>
+  <div class="footer-cats"><svg viewBox="0 0 160 40" aria-hidden="true"><line x1="0" y1="39" x2="160" y2="39" stroke="#3a2c45"/><use href="#cat" x="40" y="4" width="26" height="35"/><use href="#cat" x="68" y="0" width="29" height="39"/><use href="#cat" x="99" y="6" width="25" height="33"/></svg>Harper's Study Hub · 2026–27</div>
 </div>
 
 <script>
@@ -215,39 +262,39 @@ const TERM_END = '2026-12-18';
 const CANVAS = 'https://southlakecarroll.instructure.com/';
 
 const classes = [
-  { id:'geometry', name:'Advanced Geometry', icon:'📐', color:'#6d28d9', day:'A', period:'1', time:'8:00–9:38', teacher:'Ronnie Taylor', topic:'Semester exam review (Unit 6: polygons and quadrilaterals)', url:CANVAS+'courses/51777',
+  { id:'geometry', name:'Advanced Geometry', icon:'📐', color:'#b18cff', day:'A', period:'1', time:'8:00–9:38', teacher:'Ronnie Taylor', topic:'Semester exam review (Unit 6: polygons and quadrilaterals)', url:CANVAS+'courses/51777',
     help:[
       { title:'Polygon angle sums', content:'<ul><li>Interior angles of any polygon add up to <b>(n − 2) × 180°</b>, where n is the number of sides.</li><li>Each interior angle of a <b>regular</b> polygon = (n − 2) × 180° ÷ n.</li><li>Exterior angles of any polygon always add up to <b>360°</b>.</li></ul>' },
       { title:'The quadrilateral family', content:'<ul><li><b>Parallelogram:</b> opposite sides parallel and congruent, opposite angles congruent, consecutive angles add to 180°, diagonals bisect each other.</li><li><b>Rectangle:</b> all of that, plus 4 right angles and congruent diagonals.</li><li><b>Rhombus:</b> all of a parallelogram, plus 4 congruent sides and perpendicular diagonals.</li><li><b>Square:</b> rectangle + rhombus together.</li><li><b>Trapezoid:</b> exactly one pair of parallel sides. Isosceles trapezoid: base angles congruent, diagonals congruent.</li><li><b>Kite:</b> two pairs of congruent adjacent sides, perpendicular diagonals.</li></ul>' },
       { title:'Proof checklist', content:'<ol><li>Write down every "given."</li><li>Mark the diagram: tick marks for congruent sides, arcs for angles.</li><li>Every statement needs a reason (definition, postulate, or theorem).</li><li>Last statement = what you were asked to prove.</li></ol>' }
     ]},
-  { id:'pe', name:'PE Lifeguard', icon:'🏊', color:'#0891b2', day:'A', period:'2', time:'9:46–11:28', teacher:'Anastasia Pozdniakova', topic:'Lifeguard training', url:CANVAS+'courses/52601',
+  { id:'pe', name:'PE Lifeguard', icon:'🏊', color:'#4fc3d9', day:'A', period:'2', time:'9:46–11:28', teacher:'Anastasia Pozdniakova', topic:'Lifeguard training', url:CANVAS+'courses/52601',
     help:[ { title:'Keep it going', content:'<p>Your grade here is perfect. Keep showing up ready and check Canvas for anything written.</p>' } ]},
-  { id:'humanservices', name:'Principles of Human Services', icon:'🤝', color:'#059669', day:'A', period:'3B', time:'11:40–12:27', teacher:'Shelby Sides', topic:'Semester exam review', url:CANVAS+'courses/52224',
+  { id:'humanservices', name:'Principles of Human Services', icon:'🤝', color:'#6fcf97', day:'A', period:'3B', time:'11:40–12:27', teacher:'Shelby Sides', topic:'Semester exam review', url:CANVAS+'courses/52224',
     help:[ { title:'Keep it going', content:'<p>100 every grading period. Same habits for the exam.</p>' } ]},
-  { id:'humangeo', name:'AP Human Geography', icon:'🌍', color:'#d97706', day:'A', period:'4', time:'1:56–3:30', teacher:'Brittany Razloznik', topic:'Semester exam review', url:CANVAS+'courses/53152',
+  { id:'humangeo', name:'AP Human Geography', icon:'🌍', color:'#e0a458', day:'A', period:'4', time:'1:56–3:30', teacher:'Brittany Razloznik', topic:'Semester exam review', url:CANVAS+'courses/53152',
     help:[
       { title:'Vocabulary that sticks', content:'<p>For each term, write the definition <b>and one real place</b> where it happens. AP questions ask you to apply terms, not just define them.</p>' },
       { title:'Free-response answers', content:'<ol><li>Find the task verb: <b>identify</b> (name it), <b>describe</b> (give details), <b>explain</b> (say why or how).</li><li>Answer each lettered part separately, labeled A, B, C.</li><li>Use a specific example with a place name.</li></ol>' }
     ]},
-  { id:'english', name:'Advanced English 1', icon:'📖', color:'#db2777', day:'B', period:'5', time:'8:00–9:34', teacher:'Suzanne Adams', topic:'End of quarter: multiple-choice test done Dec 3–4', url:CANVAS+'courses/52260',
+  { id:'english', name:'Advanced English 1', icon:'📖', color:'#ff7eb3', day:'B', period:'5', time:'8:00–9:34', teacher:'Suzanne Adams', topic:'End of quarter: multiple-choice test done Dec 3–4', url:CANVAS+'courses/52260',
     help:[
       { title:'Active reading', content:'<ol><li><b>Preview:</b> skim headings and bold words first.</li><li><b>Question:</b> turn headings into questions.</li><li><b>Read:</b> look for the answers.</li><li><b>Summarize:</b> after each section, say the main idea in your own words.</li></ol>' },
       { title:'Multiple-choice tips', content:'<ul><li>Read the question before the passage so you know what to look for.</li><li>Go back to the text to prove your answer.</li><li>Cross out answers that are only partly true.</li></ul>' },
       { title:'Literary terms', content:'<p><b>Theme:</b> the message. <b>Tone:</b> the author\'s attitude. <b>Symbolism:</b> something that stands for something bigger. <b>Foreshadowing:</b> hints about what comes next. <b>Irony:</b> the opposite of what you expect.</p>' }
     ]},
-  { id:'medterm', name:'Honors Medical Terminology', icon:'🩺', color:'#2563eb', day:'B', period:'6', time:'9:46–11:28', teacher:'Tehreem Shad', topic:'Nervous system', url:CANVAS+'courses/52870',
+  { id:'medterm', name:'Honors Medical Terminology', icon:'🩺', color:'#7aa7ff', day:'B', period:'6', time:'9:46–11:28', teacher:'Tehreem Shad', topic:'Nervous system', url:CANVAS+'courses/52870',
     help:[
       { title:'Break words into parts', content:'<p>Prefix + root + suffix. Example: <b>neur/o</b> (nerve) + <b>-itis</b> (inflammation) = neuritis, inflammation of a nerve. <b>-algia</b> = pain, <b>-ology</b> = study of.</p>' },
       { title:'Flashcards', content:'<p>Put the word part on the front and the meaning plus one example word on the back. Shuffle and say them out loud.</p>' }
     ]},
-  { id:'apbio', name:'AP Biology Lab', icon:'🧬', color:'#16a34a', day:'B', period:'7A', time:'12:10–1:48', teacher:'Hilary Hess', topic:'Semester exam review', url:CANVAS+'courses/52106',
+  { id:'apbio', name:'AP Biology Lab', icon:'🧬', color:'#a3c94a', day:'B', period:'7A', time:'12:10–1:48', teacher:'Hilary Hess', topic:'Semester exam review', url:CANVAS+'courses/52106',
     help:[
       { title:'Lab design basics', content:'<ul><li><b>Independent variable:</b> what you change.</li><li><b>Dependent variable:</b> what you measure.</li><li><b>Control group:</b> the comparison that gets no treatment.</li><li><b>Constants:</b> everything kept the same.</li></ul>' },
       { title:'Graphs', content:'<p>Independent variable on the x-axis, dependent on the y-axis. Title, labeled axes, and units every time.</p>' },
       { title:'Writing a conclusion', content:'<p><b>Claim</b> (what happened) + <b>evidence</b> (your numbers) + <b>reasoning</b> (the biology that explains it).</p>' }
     ]},
-  { id:'art', name:'Advanced Art 1', icon:'🎨', color:'#9333ea', day:'B', period:'8', time:'1:56–3:30', teacher:'Jan Barzottini', topic:'Studio work', url:CANVAS+'courses/53097',
+  { id:'art', name:'Advanced Art 1', icon:'🎨', color:'#d38cff', day:'B', period:'8', time:'1:56–3:30', teacher:'Jan Barzottini', topic:'Studio work', url:CANVAS+'courses/53097',
     help:[ { title:'Keep it going', content:'<p>99 for the semester. Finish strong on the exam project.</p>' } ]}
 ];
 
@@ -316,14 +363,14 @@ const gradeData = {
 };
 
 const quotes = [
-  "You don't have to be perfect. You just have to keep going.",
-  "Small steps every day add up.",
-  "Breaks make you stronger. Take them.",
+  "Cats nap a lot and still run the house. Take your breaks.",
+  "Small steps every night add up.",
   "One assignment at a time, Harper.",
-  "Mistakes are how your brain learns.",
+  "Every artist was first a beginner.",
+  "Mistakes are just sketches.",
   "Progress, not perfection.",
   "The hardest part is starting, and you already did.",
-  "Your future self will thank you for today."
+  "Curiosity didn't hurt this cat's grades."
 ];
 /* ===================== END DATA ===================== */
 
@@ -381,14 +428,14 @@ function renderDashboard(){
     '<div class="stat"><div class="n">' + Math.max(termLeft, 0) + '</div><div class="l">days until Term 2 ends</div></div>';
 
   document.getElementById('fix-panel').innerHTML = missing.length ?
-    '<div class="panel fix"><h3>🚨 Fix these first</h3>' + missing.map(a => rowHTML(a, 'renderDashboard')).join('') + '<p class="note">Missing work counts as a zero until it is turned in. Ask the teacher about late credit.</p></div>' : '';
+    '<div class="panel fix"><svg class="peek" viewBox="0 0 58 30" aria-hidden="true"><use href="#peek" width="58" height="30"/></svg><h3>Fix these first</h3>' + missing.map(a => rowHTML(a, 'renderDashboard')).join('') + '<p class="note">Missing work counts as a zero until it is turned in. Ask the teacher about late credit.</p></div>' : '';
 
   const exams = assignments.filter(a => a.exam && daysUntil(a.due) >= 0);
   if (exams.length) {
     const byDay = {};
     exams.forEach(a => { (byDay[a.due] = byDay[a.due] || []).push(a); });
     const ev = d => (schoolEvents.find(e => e.date === d) || {}).title;
-    document.getElementById('exam-panel').innerHTML = '<div class="panel"><h3>📝 Midterm week</h3><div class="exam-week">' +
+    document.getElementById('exam-panel').innerHTML = '<div class="panel"><h3>☾ Midterm week</h3><div class="exam-week">' +
       Object.keys(byDay).sort().map(d => '<div class="exam-day"><h4>' + fmtShort(d) + (ev(d) ? ' <span>· ' + esc(ev(d)) + '</span>' : '') + '</h4>' +
         byDay[d].map(a => { const g = gradeData[a.classId]; return '<div><b>' + esc(cls(a.classId).name) + '</b> · ' + esc(a.time) + (g && g.grade < 70 ? ' <span class="badge b-missing">focus</span>' : '') + '</div>'; }).join('') + '</div>').join('') +
       '</div><p class="note">' + esc(EXAM_NOTE) + '</p></div>';
@@ -417,17 +464,17 @@ function renderClass(){
   const list = assignments.filter(a => a.classId === c.id).sort((a,b) => a.due.localeCompare(b.due));
   const tr = g.dir === 'up' ? ['t-up','📈'] : g.dir === 'down' ? ['t-down','📉'] : ['t-flat','➡️'];
   let plan = '';
-  if (g.actions && g.actions.length) plan = '<div class="plan' + (g.grade < 70 ? ' critical' : '') + '"><h4>' + (g.grade < 70 ? '🚨 How to bring this up' : '✅ What to do next') + '</h4>' +
+  if (g.actions && g.actions.length) plan = '<div class="plan' + (g.grade < 70 ? ' critical' : '') + '"><h4>' + (g.grade < 70 ? 'How to bring this up' : 'What to do next') + '</h4>' +
     g.actions.map(x => '<div class="item"><span class="pri pri-' + x.p + '">' + x.p + '</span>' + esc(x.t) + '</div>').join('') + '</div>';
   document.getElementById('class-detail').innerHTML =
     '<div class="detail-head"><span class="icon">' + c.icon + '</span><div><h2 style="color:' + c.color + '">' + esc(c.name) + '</h2><div class="sub">' + c.day + ' day · Period ' + c.period + ' · ' + c.time + ' · ' + esc(c.teacher) + '</div><div class="sub">' + esc(c.topic) + '</div></div></div>' +
     '<a class="linkbtn" href="' + c.url + '" target="_blank" rel="noopener">🔗 Open Canvas</a>' +
-    '<div class="panel"><div class="grade-head"><div class="circle ' + letterClass(g.grade) + '">' + (g.grade != null ? g.grade : '?') + '</div><div><h3 style="margin:0">Semester grade so far</h3>' +
+    '<div class="panel"><div class="grade-head"><div class="circle ' + letterClass(g.grade) + '">' + (g.grade != null ? g.grade : '?') + '</div><div><h3>Semester grade so far</h3>' +
     '<div class="sub" style="color:var(--muted);font-size:14px">Term 2 so far: ' + (g.t2 != null ? g.t2 : '—') + '</div>' +
     '<span class="trend ' + tr[0] + '">' + tr[1] + ' ' + esc(g.trend || '') + '</span></div></div><p style="margin-top:12px">' + esc(g.summary || '') + '</p>' + plan + '</div>' +
-    '<div class="panel"><h3>📋 Assignments and tests</h3>' + (list.length ? list.map(a => rowHTML(a, 'renderClass')).join('') : '<p style="color:var(--muted)">Nothing listed yet. Check Canvas.</p>') + '</div>' +
-    '<div class="panel"><h3>💡 Study help</h3>' + c.help.map(h => '<div class="help"><h4>' + esc(h.title) + '</h4>' + h.content + '</div>').join('') + '</div>' +
-    '<div class="panel"><h3>📝 My notes</h3><p style="color:var(--muted);font-size:14px;margin-bottom:10px">Formulas, teacher tips, questions to ask. Saved on this device.</p>' +
+    '<div class="panel"><h3>✦ Assignments and tests</h3>' + (list.length ? list.map(a => rowHTML(a, 'renderClass')).join('') : '<p style="color:var(--muted)">Nothing listed yet. Check Canvas.</p>') + '</div>' +
+    '<div class="panel"><svg class="peek" viewBox="0 0 58 30" aria-hidden="true"><use href="#peek" width="58" height="30"/></svg><h3>✦ Study help</h3>' + c.help.map(h => '<div class="help"><h4>' + esc(h.title) + '</h4>' + h.content + '</div>').join('') + '</div>' +
+    '<div class="panel"><h3>✦ My notes</h3><p style="color:var(--muted);font-size:14px;margin-bottom:10px">Formulas, teacher tips, questions to ask. Saved on this device.</p>' +
     '<textarea id="notes" placeholder="Type your notes here..." oninput="saveNotes()">' + esc(store.notes[c.id] || '') + '</textarea><div class="saved" id="saved">✓ Saved</div></div>';
 }
 function saveNotes(){ store.notes[currentClass] = document.getElementById('notes').value; save(); const s = document.getElementById('saved'); s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 1500); }
@@ -472,7 +519,7 @@ function setMode(m, label, btn){ tMin = m; tSec = m * 60; tRun = false; clearInt
 function toggleTimer(){
   if (tRun) { clearInterval(tInt); tRun = false; document.getElementById('tgo').textContent = '▶ Start'; return; }
   tRun = true; document.getElementById('tgo').textContent = '⏸ Pause';
-  tInt = setInterval(() => { tSec--; tShow(); if (tSec <= 0) { clearInterval(tInt); tRun = false; document.getElementById('tgo').textContent = '▶ Start'; document.getElementById('tlabel').textContent = 'Time is up! 🎉'; tSec = tMin * 60; } }, 1000);
+  tInt = setInterval(() => { tSec--; tShow(); if (tSec <= 0) { clearInterval(tInt); tRun = false; document.getElementById('tgo').textContent = '▶ Start'; document.getElementById('tlabel').textContent = 'Time is up! Stretch like a cat.'; tSec = tMin * 60; } }, 1000);
 }
 function resetTimer(){ clearInterval(tInt); tRun = false; tSec = tMin * 60; document.getElementById('tgo').textContent = '▶ Start'; tShow(); }
 function tShow(){ document.getElementById('tdisp').textContent = String(Math.floor(tSec/60)).padStart(2,'0') + ':' + String(tSec%60).padStart(2,'0'); }
