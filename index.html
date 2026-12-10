@@ -210,44 +210,44 @@
 <script>
 /* ======================= DATA (update this block weekly) ======================= */
 const UPDATED = '2026-12-10';
-const SOURCES = 'Grades and missing work from Skyward (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar and school dates from ParentSquare.';
+const SOURCES = 'Grades and missing work from Skyward (Dec 10). Assignments and teacher posts from Canvas (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar; school dates from ParentSquare.';
 const TERM_END = '2026-12-18';
 const CANVAS = 'https://southlakecarroll.instructure.com/';
 
 const classes = [
-  { id:'geometry', name:'Advanced Geometry', icon:'📐', color:'#6d28d9', day:'A', period:'1', time:'8:00–9:38', teacher:'Ronnie Taylor', topic:'Semester exam review (Unit 6: polygons and quadrilaterals)', url:CANVAS,
+  { id:'geometry', name:'Advanced Geometry', icon:'📐', color:'#6d28d9', day:'A', period:'1', time:'8:00–9:38', teacher:'Ronnie Taylor', topic:'Semester exam review (Unit 6: polygons and quadrilaterals)', url:CANVAS+'courses/51777',
     help:[
       { title:'Polygon angle sums', content:'<ul><li>Interior angles of any polygon add up to <b>(n − 2) × 180°</b>, where n is the number of sides.</li><li>Each interior angle of a <b>regular</b> polygon = (n − 2) × 180° ÷ n.</li><li>Exterior angles of any polygon always add up to <b>360°</b>.</li></ul>' },
       { title:'The quadrilateral family', content:'<ul><li><b>Parallelogram:</b> opposite sides parallel and congruent, opposite angles congruent, consecutive angles add to 180°, diagonals bisect each other.</li><li><b>Rectangle:</b> all of that, plus 4 right angles and congruent diagonals.</li><li><b>Rhombus:</b> all of a parallelogram, plus 4 congruent sides and perpendicular diagonals.</li><li><b>Square:</b> rectangle + rhombus together.</li><li><b>Trapezoid:</b> exactly one pair of parallel sides. Isosceles trapezoid: base angles congruent, diagonals congruent.</li><li><b>Kite:</b> two pairs of congruent adjacent sides, perpendicular diagonals.</li></ul>' },
       { title:'Proof checklist', content:'<ol><li>Write down every "given."</li><li>Mark the diagram: tick marks for congruent sides, arcs for angles.</li><li>Every statement needs a reason (definition, postulate, or theorem).</li><li>Last statement = what you were asked to prove.</li></ol>' }
     ]},
-  { id:'pe', name:'PE Lifeguard', icon:'🏊', color:'#0891b2', day:'A', period:'2', time:'9:46–11:28', teacher:'Anastasia Pozdniakova', topic:'Lifeguard training', url:CANVAS,
+  { id:'pe', name:'PE Lifeguard', icon:'🏊', color:'#0891b2', day:'A', period:'2', time:'9:46–11:28', teacher:'Anastasia Pozdniakova', topic:'Lifeguard training', url:CANVAS+'courses/52601',
     help:[ { title:'Keep it going', content:'<p>Your grade here is perfect. Keep showing up ready and check Canvas for anything written.</p>' } ]},
-  { id:'humanservices', name:'Principles of Human Services', icon:'🤝', color:'#059669', day:'A', period:'3B', time:'11:40–12:27', teacher:'Shelby Sides', topic:'Human services careers', url:CANVAS,
+  { id:'humanservices', name:'Principles of Human Services', icon:'🤝', color:'#059669', day:'A', period:'3B', time:'11:40–12:27', teacher:'Shelby Sides', topic:'Semester exam review', url:CANVAS+'courses/52224',
     help:[ { title:'Keep it going', content:'<p>100 every grading period. Same habits for the exam.</p>' } ]},
-  { id:'humangeo', name:'AP Human Geography', icon:'🌍', color:'#d97706', day:'A', period:'4', time:'1:56–3:30', teacher:'Brittany Razloznik', topic:'Semester exam review', url:CANVAS,
+  { id:'humangeo', name:'AP Human Geography', icon:'🌍', color:'#d97706', day:'A', period:'4', time:'1:56–3:30', teacher:'Brittany Razloznik', topic:'Semester exam review', url:CANVAS+'courses/53152',
     help:[
       { title:'Vocabulary that sticks', content:'<p>For each term, write the definition <b>and one real place</b> where it happens. AP questions ask you to apply terms, not just define them.</p>' },
       { title:'Free-response answers', content:'<ol><li>Find the task verb: <b>identify</b> (name it), <b>describe</b> (give details), <b>explain</b> (say why or how).</li><li>Answer each lettered part separately, labeled A, B, C.</li><li>Use a specific example with a place name.</li></ol>' }
     ]},
-  { id:'english', name:'Advanced English 1', icon:'📖', color:'#db2777', day:'B', period:'5', time:'8:00–9:34', teacher:'Suzanne Adams', topic:'End of quarter: multiple-choice test done Dec 3–4', url:CANVAS,
+  { id:'english', name:'Advanced English 1', icon:'📖', color:'#db2777', day:'B', period:'5', time:'8:00–9:34', teacher:'Suzanne Adams', topic:'End of quarter: multiple-choice test done Dec 3–4', url:CANVAS+'courses/52260',
     help:[
       { title:'Active reading', content:'<ol><li><b>Preview:</b> skim headings and bold words first.</li><li><b>Question:</b> turn headings into questions.</li><li><b>Read:</b> look for the answers.</li><li><b>Summarize:</b> after each section, say the main idea in your own words.</li></ol>' },
       { title:'Multiple-choice tips', content:'<ul><li>Read the question before the passage so you know what to look for.</li><li>Go back to the text to prove your answer.</li><li>Cross out answers that are only partly true.</li></ul>' },
       { title:'Literary terms', content:'<p><b>Theme:</b> the message. <b>Tone:</b> the author\'s attitude. <b>Symbolism:</b> something that stands for something bigger. <b>Foreshadowing:</b> hints about what comes next. <b>Irony:</b> the opposite of what you expect.</p>' }
     ]},
-  { id:'medterm', name:'Honors Medical Terminology', icon:'🩺', color:'#2563eb', day:'B', period:'6', time:'9:46–11:28', teacher:'Tehreem Shad', topic:'Nervous system', url:CANVAS,
+  { id:'medterm', name:'Honors Medical Terminology', icon:'🩺', color:'#2563eb', day:'B', period:'6', time:'9:46–11:28', teacher:'Tehreem Shad', topic:'Nervous system', url:CANVAS+'courses/52870',
     help:[
       { title:'Break words into parts', content:'<p>Prefix + root + suffix. Example: <b>neur/o</b> (nerve) + <b>-itis</b> (inflammation) = neuritis, inflammation of a nerve. <b>-algia</b> = pain, <b>-ology</b> = study of.</p>' },
       { title:'Flashcards', content:'<p>Put the word part on the front and the meaning plus one example word on the back. Shuffle and say them out loud.</p>' }
     ]},
-  { id:'apbio', name:'AP Biology Lab', icon:'🧬', color:'#16a34a', day:'B', period:'7A', time:'12:10–1:48', teacher:'Hilary Hess', topic:'Semester exam review', url:CANVAS,
+  { id:'apbio', name:'AP Biology Lab', icon:'🧬', color:'#16a34a', day:'B', period:'7A', time:'12:10–1:48', teacher:'Hilary Hess', topic:'Semester exam review', url:CANVAS+'courses/52106',
     help:[
       { title:'Lab design basics', content:'<ul><li><b>Independent variable:</b> what you change.</li><li><b>Dependent variable:</b> what you measure.</li><li><b>Control group:</b> the comparison that gets no treatment.</li><li><b>Constants:</b> everything kept the same.</li></ul>' },
       { title:'Graphs', content:'<p>Independent variable on the x-axis, dependent on the y-axis. Title, labeled axes, and units every time.</p>' },
       { title:'Writing a conclusion', content:'<p><b>Claim</b> (what happened) + <b>evidence</b> (your numbers) + <b>reasoning</b> (the biology that explains it).</p>' }
     ]},
-  { id:'art', name:'Advanced Art 1', icon:'🎨', color:'#9333ea', day:'B', period:'8', time:'1:56–3:30', teacher:'Jan Barzottini', topic:'Studio work', url:CANVAS,
+  { id:'art', name:'Advanced Art 1', icon:'🎨', color:'#9333ea', day:'B', period:'8', time:'1:56–3:30', teacher:'Jan Barzottini', topic:'Studio work', url:CANVAS+'courses/53097',
     help:[ { title:'Keep it going', content:'<p>99 for the semester. Finish strong on the exam project.</p>' } ]}
 ];
 
@@ -256,6 +256,9 @@ const assignments = [
   { id:1, title:'Unit 6 Test', classId:'geometry', due:'2026-12-07', time:'Missing', status:'missing' },
   { id:2, title:'Notes – Nervous Sys Disease', classId:'medterm', due:'2026-12-02', time:'Missing', status:'missing' },
   { id:3, title:'Midterm Exam Proof', classId:'geometry', due:'2026-12-11', time:'In class', status:'open' },
+  { id:12, title:'Understanding Chromosomes (classwork)', classId:'apbio', due:'2026-12-10', time:'12:30 PM', status:'open' },
+  { id:13, title:'December 9-10', classId:'english', due:'2026-12-10', time:'11:59 PM', status:'open' },
+  { id:14, title:'Unit 4 retest (last chance)', classId:'apbio', due:'2026-12-11', time:'7:15–7:45 AM or 3:30 PM, room C316', status:'open' },
   { id:4, title:'Midterm exam', classId:'geometry', due:'2026-12-15', time:'8:00–9:30', status:'open', exam:true },
   { id:5, title:'Midterm exam', classId:'pe', due:'2026-12-15', time:'9:42–11:22', status:'open', exam:true },
   { id:6, title:'Midterm exam', classId:'english', due:'2026-12-16', time:'8:00–9:30', status:'open', exam:true },
@@ -303,8 +306,9 @@ const gradeData = {
   apbio: { grade:67, t2:64, trend:'PR1 91 → PR2 75 → T1 70 → PR3 69 → PR4 56 → T2 64', dir:'down',
     summary:'Below 70 for the semester. Grades have slipped since the start of the year.',
     actions:[
+      { p:'urgent', t:'Unit 4 retest must be done this week. Last chances: Friday, Dec 11 at 7:15–7:45 AM or 3:30 PM in room C316. Tell Hilary Hess at least a day ahead.' },
       { p:'urgent', t:'Midterm exam: Friday, Dec 18, 8:45–10:15.' },
-      { p:'important', t:'Ask Hilary Hess which labs or quizzes can be redone or corrected before Dec 18.' },
+      { p:'important', t:'Ask Hilary Hess which other labs or quizzes can be redone or corrected before Dec 18.' },
       { p:'tip', t:'Review your lab write-ups: variables, controls, graphs and conclusions.' }
     ]},
   art: { grade:99, t2:100, trend:'PR1 100 → PR2 100 → T1 98 → PR3 100 → PR4 100 → T2 100', dir:'flat', summary:'Excellent.', actions:[
