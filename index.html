@@ -266,7 +266,7 @@
 <script>
 /* ======================= DATA (update this block weekly) ======================= */
 const UPDATED = '2026-12-12';
-const SOURCES = 'Grades and missing work from Skyward (Dec 10). Assignments from Canvas (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar; teacher posts and school dates from ParentSquare (checked Dec 12).';
+const SOURCES = 'Grades, missing work and teacher messages from Skyward (Dec 12). Assignments and teacher posts from Canvas (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar; school dates from ParentSquare.';
 const TERM_END = '2026-12-18';
 // last school day before the next break, and the break itself
 const NEXT_BREAK = { title:'Christmas break', lastSchoolDay:'2026-12-18', start:'2026-12-21', end:'2027-01-04' };
@@ -311,7 +311,7 @@ const classes = [
 
 // status: 'missing' (past due, not turned in) or 'open'. exam:true marks midterms.
 const assignments = [
-  { id:1, title:'Unit 6 Test', classId:'geometry', due:'2026-12-07', time:'Missing', status:'missing' },
+  { id:15, title:'Printing Progress', classId:'art', due:'2026-12-05', time:'Missing', status:'missing' },
   { id:2, title:'Notes – Nervous Sys Disease', classId:'medterm', due:'2026-12-02', time:'Missing', status:'missing' },
   { id:4, title:'Midterm exam', classId:'geometry', due:'2026-12-15', time:'8:00–9:30', status:'open', exam:true },
   { id:5, title:'Midterm exam', classId:'pe', due:'2026-12-15', time:'9:42–11:22', status:'open', exam:true },
@@ -332,16 +332,15 @@ const schoolEvents = [
 
 // grade = semester 1 so far; t2 = Term 2 so far
 const gradeData = {
-  geometry: { grade:67, t2:60, trend:'PR1 71 → PR2 64 → T1 73 → PR3 61 → PR4 56 → T2 60', dir:'down',
-    summary:'Below 70 for the semester. The missing Unit 6 Test is the biggest thing pulling it down.',
+  geometry: { grade:72, t2:71, win:'Up from 56 at progress report 4 to 71 now.', trend:'PR1 71 → PR2 64 → T1 73 → PR3 61 → PR4 56 → T2 71', dir:'up',
+    summary:'Back above 70 and climbing. Hold it there through the exam.',
     actions:[
-      { p:'urgent', t:'Unit 6 Test is missing (due Monday, Dec 7). Ask Ronnie Taylor right away if you can still take it before Term 2 ends on Friday, Dec 18.' },
-      { p:'important', t:'Midterm exam: Tuesday, Dec 15, 8:00–9:30.' },
+      { p:'urgent', t:'Midterm exam: Tuesday, Dec 15, 8:00–9:30.' },
       { p:'tip', t:'Redo every question you missed on the Unit 4, 5 and 6 reviews. Mistakes you fix now are points on the exam.' }
     ]},
   pe: { grade:100, t2:100, trend:'100 every grading period', dir:'flat', summary:'Perfect so far.', actions:[] },
   humanservices: { grade:100, t2:100, trend:'100 every grading period', dir:'flat', summary:'Perfect so far.', actions:[] },
-  humangeo: { grade:82, t2:87, win:'Up from 76 in Term 1 to 87 in Term 2.', trend:'PR1 95 → PR2 80 → T1 76 → PR3 90 → PR4 85 → T2 87', dir:'up',
+  humangeo: { grade:81, t2:86, win:'Up from 76 in Term 1 to 86 in Term 2.', trend:'PR1 95 → PR2 80 → T1 76 → PR3 90 → PR4 85 → T2 86', dir:'up',
     summary:'Up from Term 1. Keep it there through the exam.',
     actions:[ { p:'important', t:'Midterm exam: Thursday, Dec 17, 10:30–12:00.' } ]},
   english: { grade:68, t2:65, win:'Climbing back: 36 at progress report 3, now 65.', trend:'PR1 96 → PR2 82 → T1 71 → PR3 36 → PR4 60 → T2 65', dir:'up',
@@ -356,14 +355,16 @@ const gradeData = {
       { p:'urgent', t:'"Notes – Nervous Sys Disease" is missing (due Wednesday, Dec 2). Turn it in or ask Tehreem Shad how to make it up.' },
       { p:'important', t:'Midterm exam: Wednesday, Dec 16 (confirm the time, since this class is at the senior high campus).' }
     ]},
-  apbio: { grade:67, t2:64, trend:'PR1 91 → PR2 75 → T1 70 → PR3 69 → PR4 56 → T2 64', dir:'down',
-    summary:'Below 70 for the semester. Grades have slipped since the start of the year.',
+  apbio: { grade:68, t2:65, trend:'PR1 91 → PR2 75 → T1 70 → PR3 69 → PR4 56 → T2 65', dir:'down',
+    summary:'Below 70 for the semester. Hilary Hess says the midterm counts for 20% of the semester grade, so it can still move a lot.',
     actions:[
-      { p:'urgent', t:'Midterm exam: Friday, Dec 18, 8:45–10:15.' },
-      { p:'important', t:'Ask Hilary Hess which other labs or quizzes can be redone or corrected before Dec 18.' },
+      { p:'urgent', t:'Midterm exam: Friday, Dec 18, 8:45–10:15. It counts for 20% of your semester grade.' },
+      { p:'urgent', t:'Work through the Midterm Review Module on Canvas, starting with the review linked at the top of the module.' },
+      { p:'important', t:'Use the practice questions in AP Classroom you haven\'t finished yet.' },
       { p:'tip', t:'Review your lab write-ups: variables, controls, graphs and conclusions.' }
     ]},
-  art: { grade:99, t2:100, trend:'PR1 100 → PR2 100 → T1 98 → PR3 100 → PR4 100 → T2 100', dir:'flat', summary:'Excellent.', actions:[
+  art: { grade:99, t2:100, trend:'PR1 100 → PR2 100 → T1 98 → PR3 100 → PR4 100 → T2 100', dir:'flat', summary:'Excellent. One missing assignment to turn in.', actions:[
+      { p:'urgent', t:'"Printing Progress" is missing (due Saturday, Dec 5). Turn it in or ask Jan Barzottini how to make it up.' },
       { p:'important', t:'Midterm exam: Friday, Dec 18, 10:30–12:00.' } ]}
 };
 
