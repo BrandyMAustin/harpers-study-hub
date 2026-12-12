@@ -265,8 +265,8 @@
 
 <script>
 /* ======================= DATA (update this block weekly) ======================= */
-const UPDATED = '2026-12-10';
-const SOURCES = 'Grades and missing work from Skyward (Dec 10). Assignments and teacher posts from Canvas (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar; school dates from ParentSquare.';
+const UPDATED = '2026-12-12';
+const SOURCES = 'Grades and missing work from Skyward (Dec 10). Assignments from Canvas (Dec 10). Exam dates from Ronnie Taylor\'s Term 2 calendar; teacher posts and school dates from ParentSquare (checked Dec 12).';
 const TERM_END = '2026-12-18';
 // last school day before the next break, and the break itself
 const NEXT_BREAK = { title:'Christmas break', lastSchoolDay:'2026-12-18', start:'2026-12-21', end:'2027-01-04' };
@@ -313,10 +313,6 @@ const classes = [
 const assignments = [
   { id:1, title:'Unit 6 Test', classId:'geometry', due:'2026-12-07', time:'Missing', status:'missing' },
   { id:2, title:'Notes – Nervous Sys Disease', classId:'medterm', due:'2026-12-02', time:'Missing', status:'missing' },
-  { id:3, title:'Midterm Exam Proof', classId:'geometry', due:'2026-12-11', time:'In class', status:'open' },
-  { id:12, title:'Understanding Chromosomes (classwork)', classId:'apbio', due:'2026-12-10', time:'12:30 PM', status:'open' },
-  { id:13, title:'December 9-10', classId:'english', due:'2026-12-10', time:'11:59 PM', status:'open' },
-  { id:14, title:'Unit 4 retest (last chance)', classId:'apbio', due:'2026-12-11', time:'7:15–7:45 AM or 3:30 PM, room C316', status:'open' },
   { id:4, title:'Midterm exam', classId:'geometry', due:'2026-12-15', time:'8:00–9:30', status:'open', exam:true },
   { id:5, title:'Midterm exam', classId:'pe', due:'2026-12-15', time:'9:42–11:22', status:'open', exam:true },
   { id:6, title:'Midterm exam', classId:'english', due:'2026-12-16', time:'8:00–9:30', status:'open', exam:true },
@@ -340,7 +336,6 @@ const gradeData = {
     summary:'Below 70 for the semester. The missing Unit 6 Test is the biggest thing pulling it down.',
     actions:[
       { p:'urgent', t:'Unit 6 Test is missing (due Monday, Dec 7). Ask Ronnie Taylor right away if you can still take it before Term 2 ends on Friday, Dec 18.' },
-      { p:'urgent', t:'Midterm Exam Proof is Friday, Dec 11 for 1st period.' },
       { p:'important', t:'Midterm exam: Tuesday, Dec 15, 8:00–9:30.' },
       { p:'tip', t:'Redo every question you missed on the Unit 4, 5 and 6 reviews. Mistakes you fix now are points on the exam.' }
     ]},
@@ -364,7 +359,6 @@ const gradeData = {
   apbio: { grade:67, t2:64, trend:'PR1 91 → PR2 75 → T1 70 → PR3 69 → PR4 56 → T2 64', dir:'down',
     summary:'Below 70 for the semester. Grades have slipped since the start of the year.',
     actions:[
-      { p:'urgent', t:'Unit 4 retest must be done this week. Last chances: Friday, Dec 11 at 7:15–7:45 AM or 3:30 PM in room C316. Tell Hilary Hess at least a day ahead.' },
       { p:'urgent', t:'Midterm exam: Friday, Dec 18, 8:45–10:15.' },
       { p:'important', t:'Ask Hilary Hess which other labs or quizzes can be redone or corrected before Dec 18.' },
       { p:'tip', t:'Review your lab write-ups: variables, controls, graphs and conclusions.' }
